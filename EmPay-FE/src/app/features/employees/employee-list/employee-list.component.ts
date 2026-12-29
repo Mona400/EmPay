@@ -5,58 +5,63 @@ import { RouterLink } from '@angular/router';
 import { describeHttpError } from '../../../core/errors/http-error';
 import { Employee } from '../../../core/models/employee.models';
 import { EmployeeApiService } from '../../../core/services/employee-api.service';
+import { initials } from '../../../core/utils/initials';
 import { AlertComponent } from '../../../shared/alert/alert.component';
+import { IconComponent } from '../../../shared/icon/icon.component';
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 8;
 
 @Component({
   selector: 'app-employee-list',
-  imports: [DecimalPipe, FormsModule, RouterLink, AlertComponent],
+  imports: [AlertComponent, DecimalPipe, FormsModule, IconComponent, RouterLink],
   templateUrl: './employee-list.component.html',
-  styleUrl: './employee-list.component.scss'
+  styleUrl: './employee-list.component.scss',
+  host: { '(document:keydown.escape)': 'pendingDelete.set(null)' }
 })
 export class EmployeeListComponent implements OnInit {
   private readonly api = inject(EmployeeApiService);
 
-  readonly items = signal<Employee[]>([]);
-  readonly page = signal(1);
-  readonly totalPages = signal(0);
-  readonly search = signal('');
-  readonly department = signal('');
-  readonly loading = signal(false);
-  readonly errorMessage = signal<string | null>(null);
-  readonly pendingDelete = signal<Employee | null>(null);
+  protected readonly initials = initials;
+  protected readonly items = signal<Employee[]>([]);
+  protected readonly departments = signal<string[]>([]);
+  protected readonly totalCount = signal(0);
+  protected readonly page = signal(1);
+  protected readonly totalPages = signal(0);
+  protected readonly search = signal('');
+  protected readonly department = signal('');
+  protected readonly loading = signal(false);
+  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly pendingDelete = signal<Employee | null>(null);
 
   ngOnInit(): void {
     this.load();
+    this.api.departments().subscribe({
+      next: (names) => this.departments.set(names),
+      error: () => this.departments.set([])
+    });
   }
 
-  applyFilters(): void {
-    this.page.set(1);
-    this.load();
+  protected applyFilters(): void {
+    this.goToPage(1);
   }
 
-  goToPage(page: number): void {
+  protected filterByDepartment(name: string): void {
+    this.department.set(name);
+    this.applyFilters();
+  }
+
+  protected goToPage(page: number): void {
     this.page.set(page);
     this.load();
   }
 
-  askDelete(employee: Employee): void {
-    this.pendingDelete.set(employee);
-  }
-
-  cancelDelete(): void {
+  protected confirmDelete(employee: Employee): void {
     this.pendingDelete.set(null);
-  }
-
-  confirmDelete(): void {
-    const target = this.pendingDelete();
-    if (!target) {
-      return;
-    }
-    this.pendingDelete.set(null);
-    this.api.delete(target.id).subscribe({
-      next: () => this.load(),
+    this.api.delete(employee.id).subscribe({
+      next: () => {
+        const wasLastOnPage = this.items().length === 1 && this.page() > 1;
+        this.goToPage(wasLastOnPage ? this.page() - 1 : this.page());
+      },
       error: (error) => this.errorMessage.set(describeHttpError(error).message)
     });
   }
@@ -72,6 +77,7 @@ export class EmployeeListComponent implements OnInit {
     }).subscribe({
       next: (result) => {
         this.items.set(result.items);
+        this.totalCount.set(result.totalCount);
         this.totalPages.set(result.totalPages);
         this.loading.set(false);
       },

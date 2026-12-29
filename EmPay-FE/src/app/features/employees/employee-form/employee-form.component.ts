@@ -4,23 +4,31 @@ import { Router, RouterLink } from '@angular/router';
 import { describeHttpError } from '../../../core/errors/http-error';
 import { EmployeeInput, EmployeeStatus } from '../../../core/models/employee.models';
 import { EmployeeApiService } from '../../../core/services/employee-api.service';
+import { todayIso } from '../../../core/utils/dates';
 import { AlertComponent } from '../../../shared/alert/alert.component';
-
-function todayIso(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${now.getFullYear()}-${month}-${day}`;
-}
+import { IconComponent } from '../../../shared/icon/icon.component';
 
 function notInFuture(control: AbstractControl): ValidationErrors | null {
   const value = control.value as string;
   return value && value > todayIso() ? { future: true } : null;
 }
 
+function atMostTwoDecimals(control: AbstractControl): ValidationErrors | null {
+  return /\.\d{3,}/.test(String(control.value ?? '')) ? { decimals: true } : null;
+}
+
+const ERROR_MESSAGES: [error: string, message: string][] = [
+  ['required', 'This field is required.'],
+  ['email', 'Enter a valid email address.'],
+  ['maxlength', 'This text is too long.'],
+  ['min', 'This amount is too small.'],
+  ['decimals', 'Use at most 2 decimal places.'],
+  ['future', 'Hire date cannot be in the future.']
+];
+
 @Component({
   selector: 'app-employee-form',
-  imports: [ReactiveFormsModule, RouterLink, AlertComponent],
+  imports: [AlertComponent, IconComponent, ReactiveFormsModule, RouterLink],
   templateUrl: './employee-form.component.html',
   styleUrl: './employee-form.component.scss'
 })
@@ -39,8 +47,9 @@ export class EmployeeFormComponent implements OnInit {
     jobTitle: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(100)] }),
     department: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(100)] }),
     hireDate: new FormControl('', { nonNullable: true, validators: [Validators.required, notInFuture] }),
-    baseSalary: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01)]),
-    monthlyAllowances: new FormControl<number | null>(0, [Validators.required, Validators.min(0)]),
+    baseSalary: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01), atMostTwoDecimals]),
+    monthlyAllowances: new FormControl<number | null>(0, [Validators.required, Validators.min(0), atMostTwoDecimals]),
+    otherDeductions: new FormControl<number | null>(0, [Validators.required, Validators.min(0), atMostTwoDecimals]),
     status: new FormControl<EmployeeStatus>('Active', { nonNullable: true, validators: [Validators.required] })
   });
 
@@ -48,10 +57,16 @@ export class EmployeeFormComponent implements OnInit {
   readonly today = todayIso();
   readonly loading = signal(false);
   readonly saving = signal(false);
+  readonly departments = signal<string[]>([]);
   readonly formError = signal<string | null>(null);
   readonly serverErrors = signal<Record<string, string>>({});
 
   ngOnInit(): void {
+    this.api.departments().subscribe({
+      next: (names) => this.departments.set(names),
+      error: () => this.departments.set([])
+    });
+
     const id = this.id();
     if (!id) {
       return;
@@ -81,14 +96,10 @@ export class EmployeeFormComponent implements OnInit {
 
     const raw = this.form.getRawValue();
     const body: EmployeeInput = {
-      fullName: raw.fullName,
-      email: raw.email,
-      jobTitle: raw.jobTitle,
-      department: raw.department,
-      hireDate: raw.hireDate,
+      ...raw,
       baseSalary: Number(raw.baseSalary),
-      monthlyAllowances: Number(raw.monthlyAllowances ?? 0),
-      status: raw.status
+      monthlyAllowances: Number(raw.monthlyAllowances),
+      otherDeductions: Number(raw.otherDeductions)
     };
 
     const id = this.id();
@@ -96,7 +107,7 @@ export class EmployeeFormComponent implements OnInit {
 
     this.saving.set(true);
     request.subscribe({
-      next: () => this.router.navigate(['/employees']),
+      next: () => void this.router.navigate(['/employees']),
       error: (error) => {
         const info = describeHttpError(error);
         this.serverErrors.set(info.fields);
@@ -106,6 +117,7 @@ export class EmployeeFormComponent implements OnInit {
     });
   }
 
+  /** Message from the server first, then the first failed rule of the form. */
   fieldError(name: string): string | null {
     const serverMessage = this.serverErrors()[name];
     if (serverMessage) {
@@ -117,12 +129,7 @@ export class EmployeeFormComponent implements OnInit {
       return null;
     }
 
-    const errors = control.errors;
-    if (errors['required']) return 'This field is required.';
-    if (errors['email']) return 'Enter a valid email address.';
-    if (errors['maxlength']) return `Must be ${errors['maxlength'].requiredLength} characters or fewer.`;
-    if (errors['min']) return `Must be at least ${errors['min'].min}.`;
-    if (errors['future']) return 'Hire date cannot be in the future.';
-    return 'Invalid value.';
+    const failed = ERROR_MESSAGES.find(([error]) => control.hasError(error));
+    return failed ? failed[1] : 'This value is not valid.';
   }
 }

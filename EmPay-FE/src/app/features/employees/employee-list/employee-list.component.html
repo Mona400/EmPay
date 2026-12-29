@@ -1,71 +1,97 @@
-<section class="page-header">
-  <h1>Employees</h1>
-  <a class="btn primary" routerLink="/employees/new">New employee</a>
-</section>
-
-<form class="toolbar card" (ngSubmit)="applyFilters()">
-  <input class="input" name="search" placeholder="Search name or email"
-         [ngModel]="search()" (ngModelChange)="search.set($event)" />
-  <input class="input" name="department" placeholder="Department"
-         [ngModel]="department()" (ngModelChange)="department.set($event)" />
-  <button class="btn" type="submit">Search</button>
-</form>
-
-@if (errorMessage(); as message) {
-  <app-alert [message]="message" />
-}
-
-<div class="card table-wrap">
-  @if (loading()) {
-    <p>Loading…</p>
-  } @else {
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Job title</th>
-          <th>Department</th>
-          <th class="num">Base salary</th>
-          <th>Status</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (employee of items(); track employee.id) {
-          <tr>
-            <td>{{ employee.fullName }}</td>
-            <td>{{ employee.email }}</td>
-            <td>{{ employee.jobTitle }}</td>
-            <td>{{ employee.department }}</td>
-            <td class="num">{{ employee.baseSalary | number: '1.2-2' }}</td>
-            <td>
-              <span class="badge" [class.inactive]="employee.status === 'Inactive'">{{ employee.status }}</span>
-            </td>
-            <td class="actions">
-              <a [routerLink]="['/employees', employee.id, 'payslip']">Payslip</a>
-              <a [routerLink]="['/employees', employee.id, 'edit']">Edit</a>
-              <button type="button" class="link danger" (click)="askDelete(employee)">Delete</button>
-            </td>
-          </tr>
-        } @empty {
-          <tr><td colspan="7" class="empty">No employees found.</td></tr>
-        }
-      </tbody>
-    </table>
-
-    <div class="pager">
-      <button class="btn" type="button" [disabled]="page() <= 1" (click)="goToPage(page() - 1)">Previous</button>
-      <span>Page {{ page() }} of {{ totalPages() || 1 }}</span>
-      <button class="btn" type="button" [disabled]="page() >= totalPages()" (click)="goToPage(page() + 1)">Next</button>
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Employees</h1>
+      <p>Search, add and update employees</p>
     </div>
+    <a class="btn primary" routerLink="/employees/new"><app-icon name="plus" />New employee</a>
+  </header>
+
+  @if (errorMessage(); as message) {
+    <app-alert [message]="message" />
   }
+
+  <section class="panel list" [attr.aria-busy]="loading()">
+    <form class="filters" (ngSubmit)="applyFilters()">
+      <input class="input" type="search" name="search" placeholder="Search name or email"
+             aria-label="Search name or email" [ngModel]="search()" (ngModelChange)="search.set($event)" />
+      <select class="input" name="department" aria-label="Department"
+              [ngModel]="department()" (ngModelChange)="filterByDepartment($event)">
+        <option value="">All departments</option>
+        @for (name of departments(); track name) { <option [value]="name">{{ name }}</option> }
+      </select>
+      <button class="btn" type="submit"><app-icon name="search" [size]="16" />Search</button>
+      <span class="soft count"><b class="code">{{ totalCount() }}</b> employees</span>
+    </form>
+
+    <div class="table-scroll">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Full name</th>
+            <th>Job title</th>
+            <th>Department</th>
+            <th class="num">Base salary</th>
+            <th>Status</th>
+            <th class="num">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (employee of items(); track employee.id) {
+            <tr>
+              <td>
+                <div class="person">
+                  <span class="initials">{{ initials(employee.fullName) }}</span>
+                  <span><b>{{ employee.fullName }}</b><small class="soft">{{ employee.email }}</small></span>
+                </div>
+              </td>
+              <td>{{ employee.jobTitle }}</td>
+              <td>{{ employee.department }}</td>
+              <td class="num">{{ employee.baseSalary | number: '1.2-2' }}</td>
+              <td>
+                <span class="tag" [class.on]="employee.status === 'Active'">
+                  {{ employee.status }}
+                </span>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <a class="btn icon" [routerLink]="['/employees', employee.id, 'payslip']"
+                     title="Payslip" [attr.aria-label]="'Payslip: ' + employee.fullName"><app-icon name="slip" [size]="17" /></a>
+                  <a class="btn icon" [routerLink]="['/employees', employee.id, 'edit']"
+                     title="Edit" [attr.aria-label]="'Edit: ' + employee.fullName"><app-icon name="edit" [size]="17" /></a>
+                  <button class="btn icon warn-ink" type="button" (click)="pendingDelete.set(employee)"
+                          title="Delete" [attr.aria-label]="'Delete: ' + employee.fullName"><app-icon name="trash" [size]="17" /></button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="empty soft">{{ loading() ? 'Loading…' : 'No employees found.' }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <button class="btn icon" type="button" aria-label="Previous page" [disabled]="page() <= 1" (click)="goToPage(page() - 1)">
+        <app-icon name="back" [size]="16" />
+      </button>
+      <span class="code">{{ page() }} / {{ totalPages() || 1 }}</span>
+      <button class="btn icon" type="button" aria-label="Next page" [disabled]="page() >= totalPages()" (click)="goToPage(page() + 1)">
+        <app-icon name="forward" [size]="16" />
+      </button>
+    </footer>
+  </section>
 </div>
 
 @if (pendingDelete(); as target) {
-  <div class="confirm card" role="dialog">
-    <p>Delete <strong>{{ target.fullName }}</strong>? This cannot be undone.</p>
-    <button class="btn danger" type="button" (click)="confirmDelete()">Yes, delete</button>
-    <button class="btn" type="button" (click)="cancelDelete()">No</button>
+  <div class="overlay">
+    <div class="panel dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-title">
+      <h2 id="delete-title">Delete this employee?</h2>
+      <p><b>{{ target.fullName }}</b> will be deleted. This cannot be undone.</p>
+      <div class="page-actions">
+        <button class="btn" type="button" (click)="pendingDelete.set(null)">Cancel</button>
+        <button class="btn danger" type="button" (click)="confirmDelete(target)">Delete</button>
+      </div>
+    </div>
   </div>
 }
