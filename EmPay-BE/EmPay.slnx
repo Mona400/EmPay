@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EmPay.Api/EmPay.Api.csproj" />
+    <Project Path="src/EmPay.BuildingBlocks/EmPay.BuildingBlocks.csproj" />
+    <Project Path="src/EmPay.Employees/EmPay.Employees.csproj" />
+    <Project Path="src/EmPay.Payroll/EmPay.Payroll.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EmPay.Tests/EmPay.Tests.csproj" />
+  </Folder>
+</Solution>
