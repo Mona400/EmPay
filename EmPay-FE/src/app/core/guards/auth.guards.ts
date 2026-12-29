@@ -2,7 +2,6 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
-/** These guards only choose which page to show. The API enforces the real permissions. */
 export const signedInGuard: CanActivateFn = () =>
   inject(AuthService).isSignedIn() || inject(Router).parseUrl('/login');
 

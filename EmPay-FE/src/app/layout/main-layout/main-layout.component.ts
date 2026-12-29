@@ -22,7 +22,6 @@ export class MainLayoutComponent {
   protected readonly narrow = signal(false);
   protected readonly drawerOpen = signal(false);
 
-  /** Wide screens shrink the sidebar to icons. Small screens open it as a drawer. */
   protected toggleMenu(): void {
     const target = window.matchMedia('(max-width: 960px)').matches ? this.drawerOpen : this.narrow;
     target.update((value) => !value);

@@ -3,7 +3,6 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace EmPay.Identity.Infrastructure;
 
-/// <summary>Bound from the "Jwt" section. The key is a secret, so it is never stored in appsettings.json.</summary>
 public sealed class JwtOptions
 {
     private const int MinimumKeyLength = 32;

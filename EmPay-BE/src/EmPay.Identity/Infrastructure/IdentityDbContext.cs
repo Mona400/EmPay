@@ -32,7 +32,6 @@ public sealed class SqlServerUserRepository(IdentityDbContext db) : IUserReposit
         db.Users.AsNoTracking().FirstOrDefaultAsync(user => user.Email == normalizedEmail, ct);
 }
 
-/// <summary>Used only by the "dotnet ef" tool, so migrations can be created without running the API.</summary>
 public sealed class IdentityDbContextFactory : IDesignTimeDbContextFactory<IdentityDbContext>
 {
     public IdentityDbContext CreateDbContext(string[] args) => new(

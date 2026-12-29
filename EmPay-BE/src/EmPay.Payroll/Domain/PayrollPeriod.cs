@@ -6,7 +6,6 @@ public readonly record struct PayrollPeriod(int Year, int Month)
 {
     private static readonly Regex Format = new(@"^(\d{4})-(0[1-9]|1[0-2])$", RegexOptions.Compiled);
 
-    /// <summary>Months since year 0. Lets periods be compared with plain integers.</summary>
     public int Index => Year * 12 + Month;
 
     public static PayrollPeriod FromDate(DateOnly date) => new(date.Year, date.Month);

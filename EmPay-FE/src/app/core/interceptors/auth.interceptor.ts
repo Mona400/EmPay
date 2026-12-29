@@ -4,7 +4,6 @@ import { catchError, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../services/auth.service';
 
-/** Adds the access token to API calls, and returns to the login page when the token is no longer accepted. */
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const auth = inject(AuthService);
   const token = auth.session()?.accessToken;

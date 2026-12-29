@@ -2,7 +2,6 @@ namespace EmPay.Payroll.Domain;
 
 public sealed record TaxBracket(decimal Lower, decimal? Upper, decimal Rate);
 
-/// <summary>Validated payroll rules. Built once at startup from <see cref="PayrollOptions"/>.</summary>
 public sealed class PayrollSettings
 {
     private PayrollSettings(IReadOnlyList<TaxBracket> taxBrackets, decimal socialInsuranceRate, decimal? socialInsuranceCap)

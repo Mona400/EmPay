@@ -19,7 +19,6 @@ export class TopbarComponent {
   protected readonly session = inject(AuthService).session;
   protected readonly initials = computed(() => initials(this.session()?.displayName ?? ''));
 
-  /** Every page sets its title in the route data. */
   protected readonly title = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),

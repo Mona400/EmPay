@@ -17,7 +17,6 @@ using Xunit;
 
 namespace EmPay.IntegrationTests;
 
-/// <summary>Starts the real API in memory. SQLite replaces SQL Server, so no database server is needed.</summary>
 public sealed class EmPayApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     private const string Password = "integration-test-password";

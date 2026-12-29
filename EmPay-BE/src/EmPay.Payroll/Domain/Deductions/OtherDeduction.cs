@@ -1,6 +1,5 @@
 namespace EmPay.Payroll.Domain.Deductions;
 
-/// <summary>A fixed monthly amount stored on the employee, for example a loan instalment.</summary>
 public sealed class OtherDeduction : IPayrollDeduction
 {
     public string Code => DeductionCodes.Other;

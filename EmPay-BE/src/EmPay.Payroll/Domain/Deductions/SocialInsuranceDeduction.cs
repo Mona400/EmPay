@@ -1,6 +1,5 @@
 namespace EmPay.Payroll.Domain.Deductions;
 
-/// <summary>A percentage of base salary (not allowances), limited by an optional monthly cap.</summary>
 public sealed class SocialInsuranceDeduction(PayrollSettings settings) : IPayrollDeduction
 {
     public string Code => DeductionCodes.SocialInsurance;

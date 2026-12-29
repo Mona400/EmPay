@@ -20,7 +20,6 @@ public static class EmPayClaims
 
 public static class ClaimsPrincipalExtensions
 {
-    /// <summary>HR can see every employee. Everyone else can only see their own record.</summary>
     public static bool CanViewEmployee(this ClaimsPrincipal user, Guid employeeId) =>
         user.IsInRole(Roles.Hr) || user.FindFirstValue(EmPayClaims.EmployeeId) == employeeId.ToString();
 }

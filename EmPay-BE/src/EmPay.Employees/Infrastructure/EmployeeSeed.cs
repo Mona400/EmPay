@@ -4,7 +4,6 @@ namespace EmPay.Employees.Infrastructure;
 
 public static class EmployeeSeed
 {
-    /// <summary>The demo "Employee" account is linked to this record.</summary>
     public static readonly Guid DemoEmployeeId = Guid.Parse("22222222-2222-2222-2222-222222222222");
 
     public static IReadOnlyList<Employee> Build(DateOnly today)

@@ -117,7 +117,6 @@ export class EmployeeFormComponent implements OnInit {
     });
   }
 
-  /** Message from the server first, then the first failed rule of the form. */
   fieldError(name: string): string | null {
     const serverMessage = this.serverErrors()[name];
     if (serverMessage) {

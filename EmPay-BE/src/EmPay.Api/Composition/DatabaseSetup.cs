@@ -9,10 +9,6 @@ namespace EmPay.Api.Composition;
 
 internal static class DatabaseSetup
 {
-    /// <summary>
-    /// Applies pending migrations, then adds sample data when Seed:DemoPassword is set.
-    /// Set Database:MigrateOnStartup to false to run migrations as a separate deployment step.
-    /// </summary>
     public static async Task PrepareDatabaseAsync(this WebApplication app)
     {
         if (!app.Configuration.GetValue("Database:MigrateOnStartup", true))

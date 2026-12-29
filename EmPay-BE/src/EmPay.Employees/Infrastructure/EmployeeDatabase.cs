@@ -5,7 +5,6 @@ namespace EmPay.Employees.Infrastructure;
 
 public static class EmployeeDatabase
 {
-    /// <summary>Inserts the sample employees when the table is empty.</summary>
     public static async Task SeedAsync(EmployeesDbContext db, DateOnly today, CancellationToken ct = default)
     {
         if (await db.Employees.AnyAsync(ct))
@@ -16,7 +15,6 @@ public static class EmployeeDatabase
     }
 }
 
-/// <summary>Used only by the "dotnet ef" tool, so migrations can be created without running the API.</summary>
 public sealed class EmployeesDbContextFactory : IDesignTimeDbContextFactory<EmployeesDbContext>
 {
     public EmployeesDbContext CreateDbContext(string[] args) => new(

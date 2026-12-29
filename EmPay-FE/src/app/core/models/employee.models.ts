@@ -31,7 +31,6 @@ export interface PagedResult<T> {
   totalPages: number;
 }
 
-/** RFC 7807 body returned by the API for every error. */
 export interface ProblemDetails {
   title?: string;
   status?: number;

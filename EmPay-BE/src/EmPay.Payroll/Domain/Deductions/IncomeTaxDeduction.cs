@@ -1,6 +1,5 @@
 namespace EmPay.Payroll.Domain.Deductions;
 
-/// <summary>Progressive tax: each bracket taxes only the part of gross pay that falls inside it.</summary>
 public sealed class IncomeTaxDeduction(PayrollSettings settings) : IPayrollDeduction
 {
     public string Code => DeductionCodes.IncomeTax;

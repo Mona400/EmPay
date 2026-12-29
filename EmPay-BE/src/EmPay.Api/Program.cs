@@ -64,5 +64,4 @@ app.MapPayrollEndpoints();
 
 app.Run();
 
-/// <summary>Lets the integration tests start the API.</summary>
 public partial class Program;

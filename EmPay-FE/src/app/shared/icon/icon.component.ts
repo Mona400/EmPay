@@ -1,6 +1,5 @@
 import { Component, computed, input } from '@angular/core';
 
-/** 24x24 line icons, drawn as SVG paths. */
 const PATHS = {
   menu: 'M4 6h16M4 12h16M4 18h10',
   dashboard: 'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z',

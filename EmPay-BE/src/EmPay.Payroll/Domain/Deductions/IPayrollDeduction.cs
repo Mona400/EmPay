@@ -1,9 +1,5 @@
 namespace EmPay.Payroll.Domain.Deductions;
 
-/// <summary>
-/// One kind of deduction. To add a new kind, write a class that implements this interface
-/// and register it in PayrollModule. The calculator does not change.
-/// </summary>
 public interface IPayrollDeduction
 {
     string Code { get; }

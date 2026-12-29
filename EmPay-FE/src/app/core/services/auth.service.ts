@@ -21,7 +21,6 @@ export class AuthService {
     return session !== null && isValid(session);
   }
 
-  /** The first page for each role. */
   homeUrl(): string {
     return this.isHr() ? '/dashboard' : '/my-payslip';
   }

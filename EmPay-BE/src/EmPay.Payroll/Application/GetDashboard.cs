@@ -6,7 +6,6 @@ namespace EmPay.Payroll.Application;
 
 public sealed record RecentHire(Guid Id, string FullName, string Department, DateOnly HireDate);
 
-/// <param name="PayslipsToReview">Employees whose deductions are higher than their gross pay. They are left out of the totals.</param>
 public sealed record Dashboard(
     string Period,
     int TotalEmployees,

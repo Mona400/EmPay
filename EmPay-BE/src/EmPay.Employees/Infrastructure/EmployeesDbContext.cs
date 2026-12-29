@@ -5,7 +5,6 @@ namespace EmPay.Employees.Infrastructure;
 
 public sealed class EmployeesDbContext(DbContextOptions<EmployeesDbContext> options) : DbContext(options)
 {
-    /// <summary>Each module keeps its own migration history, so modules can change their tables independently.</summary>
     public const string MigrationsTable = "__EFMigrationsHistory_Employees";
 
     public DbSet<Employee> Employees => Set<Employee>();

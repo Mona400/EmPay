@@ -10,7 +10,6 @@ import { AlertComponent } from '../../shared/alert/alert.component';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { LogoComponent } from '../../shared/logo/logo.component';
 
-/** HR opens it for any employee (/employees/:id/payslip). Employees see their own (/my-payslip). */
 @Component({
   selector: 'app-payslip',
   imports: [AlertComponent, DecimalPipe, IconComponent, LogoComponent, RouterLink],
