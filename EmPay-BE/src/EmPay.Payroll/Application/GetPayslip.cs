@@ -27,6 +27,10 @@ public sealed class GetPayslipHandler(
         if (period.Index < PayrollPeriod.FromDate(employee.HireDate).Index)
             return Error.Validation("month", "Payslip month cannot be before the employee's hire month.");
 
-        return calculator.Calculate(employee, period);
+        var payslip = calculator.Calculate(employee, period);
+        if (payslip.NetPay < 0)
+            return Error.Unprocessable("negative_net_pay", "Deductions are higher than gross pay. Review the employee's other deductions.");
+
+        return payslip;
     }
 }
