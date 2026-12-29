@@ -5,8 +5,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../EmPay.BuildingBlocks/EmPay.BuildingBlocks.csproj" />
     <ProjectReference Include="../EmPay.Employees/EmPay.Employees.csproj" />
+    <ProjectReference Include="../EmPay.Identity/EmPay.Identity.csproj" />
     <ProjectReference Include="../EmPay.Payroll/EmPay.Payroll.csproj" />
   </ItemGroup>
 </Project>

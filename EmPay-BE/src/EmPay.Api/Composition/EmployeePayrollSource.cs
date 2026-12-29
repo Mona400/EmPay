@@ -10,15 +10,22 @@ internal sealed class EmployeePayrollSource(IEmployeeRepository employees) : IEm
     public async Task<PayrollEmployee?> FindAsync(Guid id, CancellationToken ct)
     {
         var employee = await employees.FindAsync(id, ct);
-        if (employee is null)
-            return null;
-
-        return new PayrollEmployee(
-            employee.Id,
-            employee.FullName,
-            employee.Status == EmployeeStatus.Active,
-            employee.HireDate,
-            employee.BaseSalary,
-            employee.MonthlyAllowances);
+        return employee is null ? null : ToPayrollEmployee(employee);
     }
+
+    public async Task<IReadOnlyList<PayrollEmployee>> ListAsync(CancellationToken ct)
+    {
+        var all = await employees.ListAllAsync(ct);
+        return all.Select(ToPayrollEmployee).ToList();
+    }
+
+    private static PayrollEmployee ToPayrollEmployee(Employee employee) => new(
+        employee.Id,
+        employee.FullName,
+        employee.Department,
+        employee.Status == EmployeeStatus.Active,
+        employee.HireDate,
+        employee.BaseSalary,
+        employee.MonthlyAllowances,
+        employee.OtherDeductions);
 }

@@ -1,49 +1,68 @@
+using System.Text.Json.Serialization;
 using EmPay.Api.Composition;
 using EmPay.Employees;
 using EmPay.Employees.Features;
-using EmPay.Employees.Infrastructure;
+using EmPay.Identity;
+using EmPay.Identity.Features;
+using EmPay.Identity.Infrastructure;
 using EmPay.Payroll;
 using EmPay.Payroll.Application;
 using EmPay.Payroll.Domain;
 using EmPay.Payroll.Features;
-using Microsoft.AspNetCore.Http.Json;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
+var configuration = builder.Configuration;
 
-var connectionString = builder.Configuration.GetConnectionString("EmPay")
+if (!builder.Environment.IsDevelopment())
+    builder.Logging.ClearProviders().AddJsonConsole();
+
+var connectionString = configuration.GetConnectionString("EmPay")
     ?? throw new InvalidOperationException("ConnectionStrings:EmPay is not configured.");
 
 builder.Services.AddProblemDetails();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.AddEmPaySwagger();
 
 builder.Services.AddEmployees(connectionString);
-
-var payrollOptions = builder.Configuration.GetSection("Payroll").Get<PayrollOptions>() ?? new PayrollOptions();
-builder.Services.AddPayroll(payrollOptions);
+builder.Services.AddIdentity(connectionString, configuration.GetSection("Jwt").Get<JwtOptions>() ?? new JwtOptions());
+builder.Services.AddPayroll(configuration.GetSection("Payroll").Get<PayrollOptions>() ?? new PayrollOptions());
 builder.Services.AddScoped<IEmployeePayrollSource, EmployeePayrollSource>();
 
-var allowedOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>()
-    ?? new[] { "http://localhost:4200" };
+var allowedOrigins = configuration.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:4200"];
 builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
     policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
 
-await using (var scope = app.Services.CreateAsyncScope())
+await app.PrepareDatabaseAsync();
+
+// Unhandled errors and empty error responses (such as 401) all become Problem Details.
+app.UseExceptionHandler(new ExceptionHandlerOptions
 {
-    await EmployeeDatabase.InitializeAsync(scope.ServiceProvider.GetRequiredService<EmployeesDbContext>());
+    StatusCodeSelector = exception => exception is BadHttpRequestException badRequest
+        ? badRequest.StatusCode
+        : StatusCodes.Status500InternalServerError
+});
+app.UseStatusCodePages();
+app.UseCors("Frontend");
+app.UseAuthentication();
+app.UseAuthorization();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/swagger/v1/swagger.json", "EmPay API v1"));
+    app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 }
 
-app.UseExceptionHandler();
-app.UseCors("Frontend");
-
-app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }));
+app.MapGet("/health", () => Results.Ok(new { status = "Healthy" })).WithTags("Health").WithSummary("Check that the API is running");
+app.MapAuthEndpoints();
 app.MapEmployeeEndpoints();
 app.MapPayrollEndpoints();
 
 app.Run();
+
+/// <summary>Lets the integration tests start the API.</summary>
+public partial class Program;
