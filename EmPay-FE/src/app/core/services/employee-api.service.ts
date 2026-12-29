@@ -22,6 +22,10 @@ export class EmployeeApiService {
     return this.http.get<PagedResult<Employee>>(this.baseUrl, { params: httpParams });
   }
 
+  departments(): Observable<string[]> {
+    return this.http.get<string[]>(`${this.baseUrl}/departments`);
+  }
+
   get(id: string): Observable<Employee> {
     return this.http.get<Employee>(`${this.baseUrl}/${id}`);
   }

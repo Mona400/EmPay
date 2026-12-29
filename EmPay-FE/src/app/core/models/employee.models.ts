@@ -1,17 +1,5 @@
 export type EmployeeStatus = 'Active' | 'Inactive';
 
-export interface Employee {
-  id: string;
-  fullName: string;
-  email: string;
-  jobTitle: string;
-  department: string;
-  hireDate: string;
-  baseSalary: number;
-  monthlyAllowances: number;
-  status: EmployeeStatus;
-}
-
 export interface EmployeeInput {
   fullName: string;
   email: string;
@@ -20,7 +8,12 @@ export interface EmployeeInput {
   hireDate: string;
   baseSalary: number;
   monthlyAllowances: number;
+  otherDeductions: number;
   status: EmployeeStatus;
+}
+
+export interface Employee extends EmployeeInput {
+  id: string;
 }
 
 export interface EmployeeListParams {
@@ -36,18 +29,6 @@ export interface PagedResult<T> {
   page: number;
   pageSize: number;
   totalPages: number;
-}
-
-export interface Payslip {
-  employeeId: string;
-  employeeName: string;
-  period: string;
-  baseSalary: number;
-  allowances: number;
-  grossPay: number;
-  incomeTax: number;
-  socialInsurance: number;
-  netPay: number;
 }
 
 /** RFC 7807 body returned by the API for every error. */
