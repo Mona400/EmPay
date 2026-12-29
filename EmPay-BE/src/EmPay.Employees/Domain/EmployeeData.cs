@@ -8,7 +8,8 @@ public sealed record EmployeeData(
     DateOnly HireDate,
     decimal BaseSalary,
     decimal MonthlyAllowances = 0,
-    EmployeeStatus Status = EmployeeStatus.Active)
+    EmployeeStatus Status = EmployeeStatus.Active,
+    decimal OtherDeductions = 0)
 {
     public EmployeeData Normalized() => this with
     {

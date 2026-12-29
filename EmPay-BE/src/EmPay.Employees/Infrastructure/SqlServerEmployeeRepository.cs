@@ -34,6 +34,12 @@ public sealed class SqlServerEmployeeRepository(EmployeesDbContext db) : IEmploy
         return new PagedResult<Employee>(items, totalCount, filter.Page, filter.PageSize);
     }
 
+    public async Task<IReadOnlyList<Employee>> ListAllAsync(CancellationToken ct) =>
+        await db.Employees.AsNoTracking().OrderBy(employee => employee.FullName).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<string>> ListDepartmentsAsync(CancellationToken ct) =>
+        await db.Employees.Select(employee => employee.Department).Distinct().OrderBy(name => name).ToListAsync(ct);
+
     public Task<bool> EmailExistsAsync(string email, Guid? excludingId, CancellationToken ct) =>
         db.Employees.AnyAsync(employee => employee.Email == email && (excludingId == null || employee.Id != excludingId), ct);
 

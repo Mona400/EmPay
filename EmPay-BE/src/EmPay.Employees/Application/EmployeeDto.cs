@@ -11,6 +11,7 @@ public sealed record EmployeeDto(
     DateOnly HireDate,
     decimal BaseSalary,
     decimal MonthlyAllowances,
+    decimal OtherDeductions,
     EmployeeStatus Status);
 
 public static class EmployeeMapping
@@ -24,5 +25,6 @@ public static class EmployeeMapping
         employee.HireDate,
         employee.BaseSalary,
         employee.MonthlyAllowances,
+        employee.OtherDeductions,
         employee.Status);
 }

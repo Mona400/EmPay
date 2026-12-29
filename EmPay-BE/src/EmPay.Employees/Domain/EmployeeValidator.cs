@@ -35,10 +35,8 @@ public static class EmployeeValidator
         else if (HasMoreThanTwoDecimals(data.BaseSalary))
             errors.Add("baseSalary", "Base monthly salary can have at most 2 decimal places.");
 
-        if (data.MonthlyAllowances < 0)
-            errors.Add("monthlyAllowances", "Monthly allowances cannot be negative.");
-        else if (HasMoreThanTwoDecimals(data.MonthlyAllowances))
-            errors.Add("monthlyAllowances", "Monthly allowances can have at most 2 decimal places.");
+        RequireOptionalAmount(errors, "monthlyAllowances", data.MonthlyAllowances, "Monthly allowances");
+        RequireOptionalAmount(errors, "otherDeductions", data.OtherDeductions, "Other deductions");
 
         if (!Enum.IsDefined(data.Status))
             errors.Add("status", "Status must be Active or Inactive.");
@@ -52,6 +50,14 @@ public static class EmployeeValidator
             errors.Add(field, $"{label} is required.");
         else if (value.Length > maxLength)
             errors.Add(field, $"{label} must be {maxLength} characters or fewer.");
+    }
+
+    private static void RequireOptionalAmount(ValidationErrors errors, string field, decimal amount, string label)
+    {
+        if (amount < 0)
+            errors.Add(field, $"{label} cannot be negative.");
+        else if (HasMoreThanTwoDecimals(amount))
+            errors.Add(field, $"{label} can have at most 2 decimal places.");
     }
 
     private static bool HasMoreThanTwoDecimals(decimal amount) => decimal.Round(amount, 2) != amount;

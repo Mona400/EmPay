@@ -9,6 +9,10 @@ public interface IEmployeeRepository
 
     Task<PagedResult<Employee>> ListAsync(EmployeeFilter filter, CancellationToken ct);
 
+    Task<IReadOnlyList<Employee>> ListAllAsync(CancellationToken ct);
+
+    Task<IReadOnlyList<string>> ListDepartmentsAsync(CancellationToken ct);
+
     Task<bool> EmailExistsAsync(string email, Guid? excludingId, CancellationToken ct);
 
     Task AddAsync(Employee employee, CancellationToken ct);

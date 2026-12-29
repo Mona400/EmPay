@@ -16,6 +16,7 @@ public sealed class Employee
     public DateOnly HireDate { get; private set; }
     public decimal BaseSalary { get; private set; }
     public decimal MonthlyAllowances { get; private set; }
+    public decimal OtherDeductions { get; private set; }
     public EmployeeStatus Status { get; private set; }
 
     public static Result<Employee> Create(Guid id, EmployeeData data, DateOnly today)
@@ -50,6 +51,7 @@ public sealed class Employee
         HireDate = data.HireDate;
         BaseSalary = data.BaseSalary;
         MonthlyAllowances = data.MonthlyAllowances;
+        OtherDeductions = data.OtherDeductions;
         Status = data.Status;
     }
 }

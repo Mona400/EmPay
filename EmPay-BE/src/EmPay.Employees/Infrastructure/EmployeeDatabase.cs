@@ -1,21 +1,27 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
 
 namespace EmPay.Employees.Infrastructure;
 
-/// <summary>
-/// Creates the SQL Server schema on first run and inserts sample employees into an empty table.
-/// Replace EnsureCreated with EF Core migrations once the schema starts changing.
-/// </summary>
 public static class EmployeeDatabase
 {
-    public static async Task InitializeAsync(EmployeesDbContext db, CancellationToken ct = default)
+    /// <summary>Inserts the sample employees when the table is empty.</summary>
+    public static async Task SeedAsync(EmployeesDbContext db, DateOnly today, CancellationToken ct = default)
     {
-        await db.Database.EnsureCreatedAsync(ct);
-
         if (await db.Employees.AnyAsync(ct))
             return;
 
-        db.Employees.AddRange(EmployeeSeed.Build(DateOnly.FromDateTime(DateTime.UtcNow)));
+        db.Employees.AddRange(EmployeeSeed.Build(today));
         await db.SaveChangesAsync(ct);
     }
+}
+
+/// <summary>Used only by the "dotnet ef" tool, so migrations can be created without running the API.</summary>
+public sealed class EmployeesDbContextFactory : IDesignTimeDbContextFactory<EmployeesDbContext>
+{
+    public EmployeesDbContext CreateDbContext(string[] args) => new(
+        new DbContextOptionsBuilder<EmployeesDbContext>()
+            .UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=EmPayDb;Trusted_Connection=True",
+                sql => sql.MigrationsHistoryTable(EmployeesDbContext.MigrationsTable))
+            .Options);
 }
