@@ -1,49 +1,15 @@
 # EmPay
 
-Employee management and monthly payroll.
+A small system to manage employees and calculate their monthly payslips.
 
-| Folder | Content |
-|---|---|
-| [EmPay-BE](EmPay-BE) | API: ASP.NET Core (.NET 10), SQL Server, EF Core |
-| [EmPay-FE](EmPay-FE) | Web client: Angular 22 |
-
-## Screenshots
-
-### HR
-
-**Dashboard**
-
-![Dashboard](images/dashboard.png)
-
-**Employees**
-
-![Employee list](images/employees.png)
-
-**Payslip of any employee**
-
-![Payslip](images/payslip.png)
-
-**New employee, with validation messages**
-
-![Employee form](images/employee-form.png)
-
-### Employee
-
-An employee sees only their own payslip.
-
-![My payslip](images/my-payslip.png)
-
-### Sign in and API
-
-![Login](images/login.png)
-
-![Swagger](images/swagger.png)
+- **EmPay-BE:** the API (.NET 10 and SQL Server)
+- **EmPay-FE:** the website (Angular 22)
 
 ## Run it
 
 You need the .NET 10 SDK, SQL Server and Node.js 24 (24.15 or newer).
 
-**1. API**
+**1. Start the API**
 
 ```powershell
 cd EmPay-BE
@@ -51,7 +17,10 @@ copy src\EmPay.Api\appsettings.Development.example.json src\EmPay.Api\appsetting
 dotnet run --project src/EmPay.Api
 ```
 
-**2. Web client, in a second window**
+The database and sample data are created automatically.
+If you do not use LocalDB, first change the connection in `appsettings.Development.json`.
+
+**2. Start the website in a second window**
 
 ```powershell
 cd EmPay-FE
@@ -59,16 +28,37 @@ npm install
 npm start
 ```
 
-Open <http://localhost:4200>. Swagger is at <http://localhost:5000/swagger>.
-Demo accounts and database settings are in the [API README](EmPay-BE/README.md).
+**3. Open <http://localhost:4200> and sign in**
 
-## Documentation
+| Role | Email | Password |
+|---|---|---|
+| HR | `hr@empay.local` | `EmPay-Demo-2026` |
+| Employee | `omar.hassan@empay.local` | `EmPay-Demo-2026` |
 
-- [Architecture](EmPay-BE/docs/ARCHITECTURE.md)
-- [API](EmPay-BE/docs/API.md)
-- [Database and migrations](EmPay-BE/docs/DATABASE.md)
+These accounts are for local testing only.
+
+## Screenshots
+
+| Dashboard | Employees |
+|---|---|
+| ![Dashboard](images/dashboard.png) | ![Employees](images/employees.png) |
+
+| Payslip (HR) | My payslip (employee) |
+|---|---|
+| ![Payslip](images/payslip.png) | ![My payslip](images/my-payslip.png) |
+
+| New employee | Login |
+|---|---|
+| ![New employee](images/employee-form.png) | ![Login](images/login.png) |
+
+## Read more
+
+- [API: payroll rules, assumptions and limitations](EmPay-BE/README.md)
+- [Website](EmPay-FE/README.md)
 - [Code guide](EmPay-BE/docs/CODE-GUIDE.md)
-- [Web client](EmPay-FE/README.md)
+- [Architecture](EmPay-BE/docs/ARCHITECTURE.md)
+- [API endpoints](EmPay-BE/docs/API.md)
+- [Database](EmPay-BE/docs/DATABASE.md)
 
 ## AI usage
 
