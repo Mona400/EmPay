@@ -8,8 +8,6 @@ import { PayrollApiService } from '../../core/services/payroll-api.service';
 import { currentMonthIso } from '../../core/utils/dates';
 import { initials } from '../../core/utils/initials';
 import { AlertComponent } from '../../shared/alert/alert.component';
-import { BarChartComponent } from '../../shared/charts/bar-chart.component';
-import { DonutChartComponent, DonutSlice } from '../../shared/charts/donut-chart.component';
 import { IconComponent, IconName } from '../../shared/icon/icon.component';
 
 interface Card {
@@ -19,14 +17,9 @@ interface Card {
   value: number;
 }
 
-const NET_COLOR = 'var(--brand)';
-const DEDUCTION_COLORS = ['var(--info)', 'var(--warn)', 'var(--bad)', '#0ea5e9', '#64748b'];
-
 @Component({
   selector: 'app-dashboard',
-  imports: [
-    AlertComponent, BarChartComponent, DatePipe, DecimalPipe, DonutChartComponent, IconComponent, RouterLink
-  ],
+  imports: [AlertComponent, DatePipe, DecimalPipe, IconComponent, RouterLink],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
@@ -54,27 +47,6 @@ export class DashboardComponent implements OnInit {
       { label: 'Net pay', icon: 'slip', color: 'var(--brand)', value: data.netPay }
     ];
   });
-
-  protected readonly slices = computed<DonutSlice[]>(() => {
-    const data = this.data();
-    if (!data) {
-      return [];
-    }
-    return [
-      { label: 'Net pay', value: data.netPay, color: NET_COLOR },
-      ...data.deductions.map((line, index) => ({
-        label: line.name,
-        value: line.amount,
-        color: DEDUCTION_COLORS[index % DEDUCTION_COLORS.length]
-      }))
-    ];
-  });
-
-  protected readonly departments = computed(() =>
-    (this.data()?.departments ?? []).map((item) => ({ label: item.department, value: item.netPay })));
-
-  protected readonly hires = computed(() =>
-    (this.data()?.hiresPerYear ?? []).map((item) => ({ label: String(item.year), value: item.count })));
 
   ngOnInit(): void {
     this.load();

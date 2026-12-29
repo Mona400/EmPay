@@ -80,7 +80,7 @@ Unexpected exceptions are handled once in `Program.cs`, so handlers have no `try
 1. Add a class in `EmPay.Payroll/Domain/Deductions` that implements `IPayrollDeduction`.
 2. Register it in `PayrollModule`.
 
-It then appears in payslips, the dashboard and the web client.
+It then appears on every payslip and is included in the dashboard totals.
 
 **New tax rules:** change `Payroll:TaxBrackets` in `appsettings.json`.
 

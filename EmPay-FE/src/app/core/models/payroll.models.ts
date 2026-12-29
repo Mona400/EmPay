@@ -25,8 +25,5 @@ export interface Dashboard {
   grossPay: number;
   totalDeductions: number;
   netPay: number;
-  deductions: DeductionLine[];
-  departments: { department: string; employees: number; netPay: number }[];
-  hiresPerYear: { year: number; count: number }[];
   recentHires: { id: string; fullName: string; department: string; hireDate: string }[];
 }

@@ -26,29 +26,6 @@
       }
     </section>
 
-    <section class="charts">
-      <article class="panel block">
-        <h2>Where gross pay goes</h2>
-        @if (view.grossPay > 0) {
-          <app-donut-chart [slices]="slices()" label="Where gross pay goes" />
-        } @else {
-          <p class="soft">No payroll data for this month.</p>
-        }
-      </article>
-      <article class="panel block">
-        <h2>Net pay by department</h2>
-        @if (departments().length > 0) {
-          <app-bar-chart [bars]="departments()" label="Net pay by department" />
-        } @else {
-          <p class="soft">No payroll data for this month.</p>
-        }
-      </article>
-      <article class="panel block">
-        <h2>Hires per year</h2>
-        <app-bar-chart [columns]="true" [bars]="hires()" label="Hires per year" />
-      </article>
-    </section>
-
     <section class="panel block">
       <div class="block-head">
         <h2>Recent hires</h2>

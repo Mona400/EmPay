@@ -26,7 +26,7 @@ The API address is in `src/environments/environment.ts`.
 | Address | Who | Purpose |
 |---|---|---|
 | `/login` | Everyone | Sign in |
-| `/dashboard` | HR | First page: totals, charts and recent hires |
+| `/dashboard` | HR | First page: totals and recent hires |
 | `/employees` | HR | List, search, filter and delete |
 | `/employees/new`, `/employees/:id/edit` | HR | Create and edit |
 | `/employees/:id/payslip` | HR | Payslip of any employee |
@@ -40,14 +40,14 @@ Every screen also works on phones.
 src/app
 ├── core/       API services, models, sign-in, guards (no screens)
 ├── layout/     sidebar, top bar and page frame
-├── shared/     reusable parts: icons, charts, alert, logo
+├── shared/     reusable parts: icons, alert, logo
 └── features/   one folder per screen
 ```
 
 - **No business rules here.** The API calculates every amount.
 - **State uses Angular signals.** No state library is needed for this size.
 - **Colors, fonts and spacing** are variables in `src/styles.scss`. Change them there to restyle the whole app.
-- **Charts and icons are small components**, so there is no chart or icon library.
+- **Icons are one small component**, so there is no icon library.
 - **Errors:** `core/errors/http-error.ts` reads Problem Details from the API. Field errors appear under the field.
 - **Sign-in:** the token is kept in `sessionStorage`, so closing the tab signs the user out. Guards only choose the page. The API enforces permissions.
 

@@ -33,7 +33,6 @@ public class GetDashboardHandlerTests
         Assert.Equal(9000m, dashboard.GrossPay);
         Assert.Equal(990m, dashboard.TotalDeductions);
         Assert.Equal(8010m, dashboard.NetPay);
-        Assert.Equal(new DepartmentTotal("Sales", 2, 8010m), Assert.Single(dashboard.Departments));
     }
 
     [Fact]
@@ -63,7 +62,7 @@ public class GetDashboardHandlerTests
         var dashboard = (await CreateHandler().HandleAsync(null, CancellationToken.None)).Value;
 
         Assert.Equal(0m, dashboard.NetPay);
-        Assert.Empty(dashboard.Departments);
+        Assert.Empty(dashboard.RecentHires);
     }
 
     [Theory]
