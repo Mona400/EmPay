@@ -1,0 +1,22 @@
+:host { display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; min-height: 100vh; }
+
+aside {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 40px 48px 64px;
+  background: radial-gradient(circle at 15% 100%, rgb(129 140 248 / 32%), transparent 55%), var(--nav-bg);
+  color: var(--nav-ink);
+}
+.brand { display: flex; align-items: center; gap: 13px; strong { color: #fff; font-size: 20px; } }
+.headline { color: #fff; font-size: 38px; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+ul { display: grid; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+li { display: flex; align-items: center; gap: 12px; app-icon { color: var(--nav-accent); } }
+
+main { display: grid; padding: 28px; }
+form { display: grid; gap: 20px; place-self: center; width: 100%; max-width: 420px; padding: 34px; }
+.btn { min-height: 46px; }
+
+@media (max-width: 860px) {
+  :host { grid-template: auto 1fr / 1fr; }
+  aside { padding: 18px 22px; > div:last-child { display: none; } }
+  main { padding: 18px; }
+  form { padding: 24px; }
+}

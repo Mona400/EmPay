@@ -1,0 +1,40 @@
+<aside>
+  <div class="brand"><app-logo /><strong>EmPay</strong></div>
+  <div>
+    <p class="headline">Employees and payroll</p>
+    <ul>
+      @for (point of points; track point) {
+        <li><app-icon name="check" />{{ point }}</li>
+      }
+    </ul>
+  </div>
+</aside>
+
+<main>
+  <form class="panel" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div>
+      <h1>Welcome back</h1>
+      <p class="soft">Sign in to continue to EmPay</p>
+    </div>
+
+    @if (errorMessage(); as message) {
+      <app-alert [message]="message" />
+    }
+
+    <label class="field">
+      Email
+      <input class="input" type="email" autocomplete="username" formControlName="email" />
+      @if (fieldErrors()['email']; as message) { <span class="field-error">{{ message }}</span> }
+    </label>
+
+    <label class="field">
+      Password
+      <input class="input" type="password" autocomplete="current-password" formControlName="password" />
+      @if (fieldErrors()['password']; as message) { <span class="field-error">{{ message }}</span> }
+    </label>
+
+    <button class="btn primary" type="submit" [disabled]="busy()">
+      {{ busy() ? 'Signing in…' : 'Sign in' }}
+    </button>
+  </form>
+</main>
