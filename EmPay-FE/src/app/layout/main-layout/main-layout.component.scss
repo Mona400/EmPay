@@ -1,0 +1,32 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.75rem 1.5rem;
+  background: #1f2937;
+  color: #fff;
+
+  .brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+
+    &.active,
+    &:hover {
+      color: #fff;
+      background: #374151;
+    }
+  }
+}
+
+.content {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}

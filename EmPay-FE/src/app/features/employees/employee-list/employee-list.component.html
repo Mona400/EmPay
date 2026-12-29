@@ -1,0 +1,71 @@
+<section class="page-header">
+  <h1>Employees</h1>
+  <a class="btn primary" routerLink="/employees/new">New employee</a>
+</section>
+
+<form class="toolbar card" (ngSubmit)="applyFilters()">
+  <input class="input" name="search" placeholder="Search name or email"
+         [ngModel]="search()" (ngModelChange)="search.set($event)" />
+  <input class="input" name="department" placeholder="Department"
+         [ngModel]="department()" (ngModelChange)="department.set($event)" />
+  <button class="btn" type="submit">Search</button>
+</form>
+
+@if (errorMessage(); as message) {
+  <app-alert [message]="message" />
+}
+
+<div class="card table-wrap">
+  @if (loading()) {
+    <p>Loading…</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Job title</th>
+          <th>Department</th>
+          <th class="num">Base salary</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (employee of items(); track employee.id) {
+          <tr>
+            <td>{{ employee.fullName }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.jobTitle }}</td>
+            <td>{{ employee.department }}</td>
+            <td class="num">{{ employee.baseSalary | number: '1.2-2' }}</td>
+            <td>
+              <span class="badge" [class.inactive]="employee.status === 'Inactive'">{{ employee.status }}</span>
+            </td>
+            <td class="actions">
+              <a [routerLink]="['/employees', employee.id, 'payslip']">Payslip</a>
+              <a [routerLink]="['/employees', employee.id, 'edit']">Edit</a>
+              <button type="button" class="link danger" (click)="askDelete(employee)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" class="empty">No employees found.</td></tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="pager">
+      <button class="btn" type="button" [disabled]="page() <= 1" (click)="goToPage(page() - 1)">Previous</button>
+      <span>Page {{ page() }} of {{ totalPages() || 1 }}</span>
+      <button class="btn" type="button" [disabled]="page() >= totalPages()" (click)="goToPage(page() + 1)">Next</button>
+    </div>
+  }
+</div>
+
+@if (pendingDelete(); as target) {
+  <div class="confirm card" role="dialog">
+    <p>Delete <strong>{{ target.fullName }}</strong>? This cannot be undone.</p>
+    <button class="btn danger" type="button" (click)="confirmDelete()">Yes, delete</button>
+    <button class="btn" type="button" (click)="cancelDelete()">No</button>
+  </div>
+}
