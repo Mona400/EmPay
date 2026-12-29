@@ -7,7 +7,37 @@ Employee management and monthly payroll.
 | [EmPay-BE](EmPay-BE) | API: ASP.NET Core (.NET 10), SQL Server, EF Core |
 | [EmPay-FE](EmPay-FE) | Web client: Angular 22 |
 
+## Screenshots
+
+### HR
+
+**Dashboard**
+
 ![Dashboard](images/dashboard.png)
+
+**Employees**
+
+![Employee list](images/employees.png)
+
+**Payslip of any employee**
+
+![Payslip](images/payslip.png)
+
+**New employee, with validation messages**
+
+![Employee form](images/employee-form.png)
+
+### Employee
+
+An employee sees only their own payslip.
+
+![My payslip](images/my-payslip.png)
+
+### Sign in and API
+
+![Login](images/login.png)
+
+![Swagger](images/swagger.png)
 
 ## Run it
 
