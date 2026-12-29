@@ -53,7 +53,7 @@ These accounts are for local testing only.
 
 ## Read more
 
-- [API: payroll rules, assumptions and main decisions](EmPay-BE/README.md)
+- [API: payroll rules and main decisions](EmPay-BE/README.md)
 - [Website](EmPay-FE/README.md)
 - [Code guide](EmPay-BE/docs/CODE-GUIDE.md)
 - [Architecture](EmPay-BE/docs/ARCHITECTURE.md)

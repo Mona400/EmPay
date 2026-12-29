@@ -38,13 +38,6 @@ A payslip is not created when:
 - the month is in the future, or before the hire month
 - the deductions are higher than the gross pay
 
-## Assumptions
-
-- There is no currency and no specific country.
-- Tax is calculated on the full gross pay, before insurance is removed.
-- The first month is paid in full.
-- Payslips always use the current salary, also for old months.
-
 ## Main decisions
 
 - **Separate modules** for employees, payroll and login, so each one can change alone.
