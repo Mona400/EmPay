@@ -17,6 +17,7 @@ public static class ProblemResponses
             ErrorType.NotFound => StatusCodes.Status404NotFound,
             ErrorType.Conflict => StatusCodes.Status409Conflict,
             ErrorType.Unprocessable => StatusCodes.Status422UnprocessableEntity,
+            ErrorType.Unauthorized => StatusCodes.Status401Unauthorized,
             _ => StatusCodes.Status500InternalServerError
         };
 
@@ -38,6 +39,7 @@ public static class ProblemResponses
         ErrorType.NotFound => "Resource not found",
         ErrorType.Conflict => "Conflict",
         ErrorType.Unprocessable => "Request cannot be processed",
+        ErrorType.Unauthorized => "Sign-in failed",
         _ => "Unexpected error"
     };
 }
