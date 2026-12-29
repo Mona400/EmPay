@@ -1,0 +1,45 @@
+# EmPay
+
+Employee management and monthly payroll.
+
+| Folder | Content |
+|---|---|
+| [EmPay-BE](EmPay-BE) | API: ASP.NET Core (.NET 10), SQL Server, EF Core |
+| [EmPay-FE](EmPay-FE) | Web client: Angular 22 |
+
+![Dashboard](images/dashboard.png)
+
+## Run it
+
+You need the .NET 10 SDK, SQL Server and Node.js 24 (24.15 or newer).
+
+**1. API**
+
+```powershell
+cd EmPay-BE
+copy src\EmPay.Api\appsettings.Development.example.json src\EmPay.Api\appsettings.Development.json
+dotnet run --project src/EmPay.Api
+```
+
+**2. Web client, in a second window**
+
+```powershell
+cd EmPay-FE
+npm install
+npm start
+```
+
+Open <http://localhost:4200>. Swagger is at <http://localhost:5000/swagger>.
+Demo accounts and database settings are in the [API README](EmPay-BE/README.md).
+
+## Documentation
+
+- [Architecture](EmPay-BE/docs/ARCHITECTURE.md)
+- [API](EmPay-BE/docs/API.md)
+- [Database and migrations](EmPay-BE/docs/DATABASE.md)
+- [Code guide](EmPay-BE/docs/CODE-GUIDE.md)
+- [Web client](EmPay-FE/README.md)
+
+## AI usage
+
+This project was built with Claude.
