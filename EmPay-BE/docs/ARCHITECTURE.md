@@ -36,23 +36,13 @@ In Payroll, the use cases are in `Application` and only the endpoints are in `Fe
 
 ## What happens in a request
 
-```mermaid
-sequenceDiagram
-  participant W as Web
-  participant E as Endpoint
-  participant H as GetPayslipHandler
-  participant S as IEmployeePayrollSource
-  participant C as PayrollCalculator
-  W->>E: GET /employees/{id}/payslip?month=2026-03
-  E->>E: May this user see this employee?
-  E->>H: Handle(id, month)
-  H->>S: Find employee
-  H->>H: Check month and status
-  H->>C: Calculate
-  C-->>H: Payslip
-  H-->>E: Result (payslip or error)
-  E-->>W: 200, or Problem Details
-```
+Example: an employee opens a payslip.
+
+1. The web client asks the API for the payslip.
+2. The API checks that the user is allowed to see it.
+3. Payroll gets the employee's salary data.
+4. Payroll checks the month and calculates the payslip.
+5. The API returns the payslip, or a clear error.
 
 ## Design choices
 
