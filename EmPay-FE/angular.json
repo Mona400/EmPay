@@ -3,7 +3,7 @@
   "version": 1,
   "cli": {
     "packageManager": "npm",
-    "analytics": "62548a30-b82d-4427-81ea-5389cc5cd1d1"
+    "analytics": "3dba03a1-e690-4b29-b3c5-dcad63c06ffa"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -53,6 +53,8 @@
               }
             ],
             "styles": [
+              "@fontsource-variable/dm-sans/index.css",
+              "@fontsource-variable/jetbrains-mono/index.css",
               "src/styles.scss"
             ]
           },
@@ -91,6 +93,9 @@
             }
           },
           "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
         }
       }
     }
