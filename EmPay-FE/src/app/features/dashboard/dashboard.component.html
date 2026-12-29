@@ -1,0 +1,72 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Welcome, <bdi>{{ session()?.displayName }}</bdi></h1>
+      <p>Employees and payroll for the selected month</p>
+    </div>
+    <div class="page-actions">
+      <input #picker class="input month" type="month" aria-label="Month"
+             [value]="month()" [max]="maxMonth" (change)="changeMonth(picker.value)" />
+      <a class="btn primary" routerLink="/employees/new"><app-icon name="plus" />New employee</a>
+    </div>
+  </header>
+
+  @if (errorMessage(); as message) {
+    <app-alert [message]="message" />
+  }
+
+  @if (data(); as view) {
+    <section class="cards">
+      @for (card of cards(); track card.label) {
+        <article class="panel card" [style.--accent]="card.color">
+          <span class="card-title code">{{ card.label }}</span>
+          <span class="card-icon"><app-icon [name]="card.icon" /></span>
+          <strong class="code" [class.long]="card.value >= 1000">{{ card.value | number: '1.0-0' }}</strong>
+        </article>
+      }
+    </section>
+
+    <section class="charts">
+      <article class="panel block">
+        <h2>Where gross pay goes</h2>
+        @if (view.grossPay > 0) {
+          <app-donut-chart [slices]="slices()" label="Where gross pay goes" />
+        } @else {
+          <p class="soft">No payroll data for this month.</p>
+        }
+      </article>
+      <article class="panel block">
+        <h2>Net pay by department</h2>
+        @if (departments().length > 0) {
+          <app-bar-chart [bars]="departments()" label="Net pay by department" />
+        } @else {
+          <p class="soft">No payroll data for this month.</p>
+        }
+      </article>
+      <article class="panel block">
+        <h2>Hires per year</h2>
+        <app-bar-chart [columns]="true" [bars]="hires()" label="Hires per year" />
+      </article>
+    </section>
+
+    <section class="panel block">
+      <div class="block-head">
+        <h2>Recent hires</h2>
+        <a routerLink="/employees">View all<app-icon name="forward" [size]="14" /></a>
+      </div>
+      <ul>
+        @for (person of view.recentHires; track person.id) {
+          <li>
+            <span class="initials">{{ initials(person.fullName) }}</span>
+            <span><b>{{ person.fullName }}</b><small class="soft">{{ person.department }}</small></span>
+            <time class="code soft">{{ person.hireDate | date: 'd MMM y' }}</time>
+          </li>
+        }
+      </ul>
+    </section>
+  } @else if (!errorMessage()) {
+    <section class="cards" aria-label="Loading…">
+      @for (slot of [1, 2, 3, 4, 5, 6]; track slot) { <div class="panel placeholder"></div> }
+    </section>
+  }
+</div>
