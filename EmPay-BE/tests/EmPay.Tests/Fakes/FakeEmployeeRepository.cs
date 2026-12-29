@@ -24,6 +24,12 @@ public sealed class FakeEmployeeRepository : IEmployeeRepository
         return Task.FromResult(new PagedResult<Employee>(items, ordered.Count, filter.Page, filter.PageSize));
     }
 
+    public Task<IReadOnlyList<Employee>> ListAllAsync(CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<Employee>>(Employees.ToList());
+
+    public Task<IReadOnlyList<string>> ListDepartmentsAsync(CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<string>>(Employees.Select(e => e.Department).Distinct().Order().ToList());
+
     public Task<bool> EmailExistsAsync(string email, Guid? excludingId, CancellationToken ct) =>
         Task.FromResult(Employees.Any(e => e.Email == email && e.Id != excludingId));
 

@@ -97,6 +97,16 @@ public class EmployeeValidationTests
         Assert.True(EmployeeValidator.Validate(data, Today).Any);
     }
 
+    [Theory]
+    [InlineData(-0.01)]
+    [InlineData(10.001)]
+    public void InvalidOtherDeductions_AreRejected(double amount)
+    {
+        var data = ValidData() with { OtherDeductions = (decimal)amount };
+
+        Assert.True(EmployeeValidator.Validate(data, Today).Any);
+    }
+
     [Fact]
     public void ZeroAllowances_AreAccepted()
     {

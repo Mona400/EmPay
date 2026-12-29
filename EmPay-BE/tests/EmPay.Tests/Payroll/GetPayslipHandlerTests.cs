@@ -1,6 +1,7 @@
 using EmPay.BuildingBlocks.Results;
 using EmPay.Payroll.Application;
 using EmPay.Payroll.Domain;
+using EmPay.Payroll.Domain.Deductions;
 using EmPay.Tests.Fakes;
 using Xunit;
 
@@ -9,23 +10,17 @@ namespace EmPay.Tests.Payroll;
 public class GetPayslipHandlerTests
 {
     private static readonly Guid ActiveId = Guid.Parse("aaaaaaaa-0000-0000-0000-000000000001");
+    private static readonly Guid OverDeductedId = Guid.Parse("aaaaaaaa-0000-0000-0000-000000000003");
     private static readonly Guid InactiveId = Guid.Parse("aaaaaaaa-0000-0000-0000-000000000002");
-
-    private sealed class FakePayrollSource : IEmployeePayrollSource
-    {
-        public List<PayrollEmployee> Employees { get; } = [];
-
-        public Task<PayrollEmployee?> FindAsync(Guid id, CancellationToken ct) =>
-            Task.FromResult(Employees.FirstOrDefault(e => e.Id == id));
-    }
 
     private static GetPayslipHandler CreateHandler(FakePayrollSource source)
     {
-        source.Employees.Add(new PayrollEmployee(ActiveId, "Active", true, new DateOnly(2025, 6, 1), 8000m, 500m));
-        source.Employees.Add(new PayrollEmployee(InactiveId, "Inactive", false, new DateOnly(2020, 1, 1), 8000m, 0m));
+        source.Employees.Add(new PayrollEmployee(ActiveId, "Active", "Engineering", true, new DateOnly(2025, 6, 1), 8000m, 500m, 0m));
+        source.Employees.Add(new PayrollEmployee(InactiveId, "Inactive", "Finance", false, new DateOnly(2020, 1, 1), 8000m, 0m, 0m));
+        source.Employees.Add(new PayrollEmployee(OverDeductedId, "Over", "Sales", true, new DateOnly(2020, 1, 1), 3000m, 0m, 5000m));
 
         var time = new FixedTimeProvider(new DateTimeOffset(2026, 3, 15, 9, 0, 0, TimeSpan.Zero));
-        return new GetPayslipHandler(source, new PayrollCalculator(PayrollTestSettings.Create()), time);
+        return new GetPayslipHandler(source, PayrollTestSettings.CreateCalculator(), time);
     }
 
     [Fact]
@@ -38,8 +33,8 @@ public class GetPayslipHandlerTests
         Assert.True(result.IsSuccess);
         Assert.Equal("2026-03", result.Value.Period);
         Assert.Equal(8500m, result.Value.GrossPay);
-        Assert.Equal(350m, result.Value.IncomeTax);
-        Assert.Equal(880m, result.Value.SocialInsurance);
+        Assert.Equal(350m, result.Value.AmountOf(DeductionCodes.IncomeTax));
+        Assert.Equal(880m, result.Value.AmountOf(DeductionCodes.SocialInsurance));
         Assert.Equal(7270m, result.Value.NetPay);
     }
 
@@ -113,5 +108,15 @@ public class GetPayslipHandlerTests
         var result = await handler.HandleAsync(ActiveId, null, CancellationToken.None);
 
         Assert.Equal(ErrorType.Validation, result.Error!.Type);
+    }
+
+    [Fact]
+    public async Task DeductionsHigherThanGross_AreRejected()
+    {
+        var handler = CreateHandler(new FakePayrollSource());
+
+        var result = await handler.HandleAsync(OverDeductedId, "2026-03", CancellationToken.None);
+
+        Assert.Equal(ErrorType.Unprocessable, result.Error!.Type);
     }
 }

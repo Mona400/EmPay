@@ -1,4 +1,5 @@
 using EmPay.Payroll.Domain;
+using EmPay.Payroll.Domain.Deductions;
 
 namespace EmPay.Tests.Payroll;
 
@@ -14,4 +15,11 @@ internal static class PayrollTestSettings
         ],
         SocialInsurance = new SocialInsuranceOptions { Rate = 0.11m, MonthlyCap = 1000m }
     });
+
+    public static PayrollCalculator CreateCalculator()
+    {
+        var settings = Create();
+        return new PayrollCalculator(
+            [new IncomeTaxDeduction(settings), new SocialInsuranceDeduction(settings), new OtherDeduction()]);
+    }
 }

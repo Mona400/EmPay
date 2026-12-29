@@ -13,6 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/EmPay.BuildingBlocks/EmPay.BuildingBlocks.csproj" />
     <ProjectReference Include="../../src/EmPay.Employees/EmPay.Employees.csproj" />
+    <ProjectReference Include="../../src/EmPay.Identity/EmPay.Identity.csproj" />
     <ProjectReference Include="../../src/EmPay.Payroll/EmPay.Payroll.csproj" />
   </ItemGroup>
 </Project>
