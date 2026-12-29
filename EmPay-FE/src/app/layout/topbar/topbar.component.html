@@ -1,0 +1,18 @@
+<button type="button" class="btn icon" aria-label="Show or hide menu" (click)="menuToggled.emit()">
+  <app-icon name="menu" />
+</button>
+
+<div class="where">
+  <small class="code">EmPay / {{ title() }}</small>
+  <strong>{{ title() }}</strong>
+</div>
+
+@if (session(); as user) {
+  <div class="who">
+    <div>
+      <strong>{{ user.displayName }}</strong>
+      <small class="code">{{ user.email }}</small>
+    </div>
+    <span class="initials">{{ initials() }}</span>
+  </div>
+}

@@ -1,0 +1,32 @@
+<div class="brand">
+  <app-logo />
+  <div class="wide">
+    <strong>EmPay</strong>
+    <small class="code">Employees and payroll</small>
+  </div>
+</div>
+
+<nav>
+  @for (item of menu(); track item.url) {
+    <a [routerLink]="item.url" routerLinkActive="active" [title]="item.label" (click)="navigated.emit()">
+      <app-icon [name]="item.icon" />
+      <span class="wide">{{ item.label }}</span>
+    </a>
+  }
+</nav>
+
+@if (auth.session(); as session) {
+  <footer>
+    <div class="account">
+      <span class="initials">{{ initials() }}</span>
+      <div class="wide">
+        <strong>{{ session.displayName }}</strong>
+        <small class="code">{{ session.role }}</small>
+      </div>
+    </div>
+    <button type="button" title="Sign out" (click)="auth.logout()">
+      <app-icon name="exit" />
+      <span class="wide">Sign out</span>
+    </button>
+  </footer>
+}

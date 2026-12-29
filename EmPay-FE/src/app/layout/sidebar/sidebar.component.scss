@@ -1,0 +1,48 @@
+:host {
+  display: flex; flex-direction: column; width: 264px; height: 100%; overflow: hidden;
+  background: var(--nav-bg); color: var(--nav-ink); transition: width .2s;
+}
+
+strong, small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+strong { color: #fff; }
+
+.brand {
+  display: flex; align-items: center; gap: 13px; min-height: 72px; padding: 0 20px; border-bottom: 1px solid var(--nav-line);
+  strong { font-size: 18px; line-height: 1.2; }
+  small { color: var(--nav-ink-soft); font-size: 10.5px; }
+}
+
+nav { display: grid; gap: 4px; align-content: start; flex: 1; padding: 14px 12px; overflow-y: auto; }
+
+nav a, footer button {
+  display: flex; align-items: center; gap: 12px; width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 12px;
+  background: none; color: inherit; font: 500 14.5px var(--font-text); text-decoration: none; cursor: pointer;
+  app-icon { color: var(--nav-ink-soft); }
+  &:hover { background: rgb(255 255 255 / 5%); color: #fff; }
+}
+
+nav a.active {
+  background: var(--nav-active); color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 var(--nav-accent);
+  app-icon { color: var(--nav-accent); }
+}
+
+footer { display: grid; gap: 8px; padding: 12px; border-top: 1px solid var(--nav-line); }
+
+.account {
+  display: flex; align-items: center; gap: 11px; padding: 10px 12px; border: 1px solid var(--nav-line); border-radius: 14px;
+  background: rgb(255 255 255 / 4%);
+  > div { min-width: 0; }
+  strong { font-size: 13.5px; }
+  small, .initials { color: var(--nav-accent); }
+  small { font-size: 10.5px; }
+}
+
+footer button:hover { background: rgb(225 29 98 / 22%); color: #ffb3c9; }
+
+@media (min-width: 961px) {
+  :host(.narrow) {
+    width: 76px;
+    .wide { display: none; }
+    .brand, nav a, footer button, .account { justify-content: center; padding-inline: 0; }
+  }
+}

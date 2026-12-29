@@ -1,32 +1,20 @@
-.topbar {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  padding: 0.75rem 1.5rem;
-  background: #1f2937;
-  color: #fff;
+:host { display: flex; height: 100vh; }
 
-  .brand {
-    font-weight: 700;
-    letter-spacing: 0.04em;
+app-sidebar { flex: none; }
+.body { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+main { flex: 1; overflow-y: auto; padding: 30px 32px 44px; }
+
+@media (max-width: 960px) {
+  app-sidebar {
+    position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 20; visibility: hidden;
+    transform: translateX(-100%); transition: transform .2s, visibility .2s;
+    &.open { transform: none; visibility: visible; }
   }
-
-  nav a {
-    color: #d1d5db;
-    text-decoration: none;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-
-    &.active,
-    &:hover {
-      color: #fff;
-      background: #374151;
-    }
-  }
+  .shade { position: fixed; inset: 0; z-index: 10; background: rgb(5 10 20 / 55%); }
+  main { padding: 20px 16px 32px; }
 }
 
-.content {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 1.5rem;
+@media print {
+  :host { display: block; height: auto; }
+  main { padding: 0; overflow: visible; }
 }
