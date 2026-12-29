@@ -34,11 +34,3 @@ Run the tests with `npm test`.
 | `features` | One folder per screen |
 
 The website only shows data. The API does all calculations and checks all permissions.
-
-## Limitation
-
-HR cannot create user accounts from the website yet.
-
-## AI usage
-
-This project was built with Claude.

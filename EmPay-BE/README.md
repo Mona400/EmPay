@@ -53,15 +53,3 @@ A payslip is not created when:
 - **Few packages:** EF Core (database), JwtBearer (login tokens), Swashbuckle (Swagger) and xUnit (tests).
 
 More details: [architecture](docs/ARCHITECTURE.md), [endpoints](docs/API.md), [database](docs/DATABASE.md), [code guide](docs/CODE-GUIDE.md).
-
-## Limitations and next steps
-
-- Save each payslip and the salary history.
-- Add screens to create user accounts and change passwords.
-- Limit failed sign-ins.
-- If two people save the same new email at the same moment, the second one gets a general error.
-- Add Docker.
-
-## AI usage
-
-This project was built with Claude.

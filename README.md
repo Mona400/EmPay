@@ -53,13 +53,19 @@ These accounts are for local testing only.
 
 ## Read more
 
-- [API: payroll rules, assumptions and limitations](EmPay-BE/README.md)
+- [API: payroll rules, assumptions and main decisions](EmPay-BE/README.md)
 - [Website](EmPay-FE/README.md)
 - [Code guide](EmPay-BE/docs/CODE-GUIDE.md)
 - [Architecture](EmPay-BE/docs/ARCHITECTURE.md)
 - [API endpoints](EmPay-BE/docs/API.md)
 - [Database](EmPay-BE/docs/DATABASE.md)
 
+## Next steps
+
+- Save each payslip and the salary history.
+- Add screens to create user accounts.
+- Add Docker.
+
 ## AI usage
 
-This project was built with Claude.
+I used Claude to help me during development. It wrote code, tests and documentation.
