@@ -1,0 +1,60 @@
+<div class="page">
+  <header class="page-header no-print">
+    <div>
+      <h1>{{ id() ? 'Payslip' : 'My payslip' }}</h1>
+      <p>Choose a month to see the calculation</p>
+    </div>
+    <div class="page-actions">
+      <input #picker class="input month" type="month" aria-label="Month"
+             [value]="month()" [max]="maxMonth" (change)="changeMonth(picker.value)" />
+      <button class="btn" type="button" [disabled]="!payslip()" (click)="print()"><app-icon name="print" />Print</button>
+      @if (auth.isHr()) {
+        <a class="btn" routerLink="/employees"><app-icon name="back" [size]="16" />Back to employees</a>
+      }
+    </div>
+  </header>
+
+  @if (errorMessage(); as message) {
+    <app-alert [message]="message" />
+  }
+
+  @if (payslip(); as slip) {
+    <article class="panel">
+      <header>
+        <app-logo />
+        <div>
+          <h2>{{ slip.employeeName }}</h2>
+          <p class="soft">Payslip</p>
+        </div>
+        <span class="tag on code">{{ slip.period }}</span>
+      </header>
+
+      <div class="columns">
+        <section>
+          <h3>Earnings</h3>
+          <dl>
+            <div><dt>Base salary</dt><dd>{{ slip.baseSalary | number: '1.2-2' }}</dd></div>
+            <div><dt>Allowances</dt><dd>{{ slip.allowances | number: '1.2-2' }}</dd></div>
+            <div class="sum"><dt>Gross pay</dt><dd>{{ slip.grossPay | number: '1.2-2' }}</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h3>Deductions</h3>
+          <dl>
+            @for (line of slip.deductions; track line.code) {
+              <div><dt>{{ line.name }}</dt><dd>{{ line.amount | number: '1.2-2' }}</dd></div>
+            }
+            <div class="sum"><dt>Total deductions</dt><dd class="minus">{{ slip.totalDeductions | number: '1.2-2' }}</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <footer>
+        <span>Net pay</span>
+        <strong class="code">{{ slip.netPay | number: '1.2-2' }}</strong>
+      </footer>
+    </article>
+  } @else if (!errorMessage()) {
+    <div class="panel placeholder"></div>
+  }
+</div>
