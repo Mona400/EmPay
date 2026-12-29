@@ -60,12 +60,6 @@ These accounts are for local testing only.
 - [API endpoints](EmPay-BE/docs/API.md)
 - [Database](EmPay-BE/docs/DATABASE.md)
 
-## Next steps
-
-- Save each payslip and the salary history.
-- Add screens to create user accounts.
-- Add Docker.
-
 ## AI usage
 
-I used Claude to help me during development. It wrote code, tests and documentation.
+I used Claude to help me during development.
